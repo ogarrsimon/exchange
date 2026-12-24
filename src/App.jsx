@@ -5,9 +5,11 @@ import Converter from './components/Converter'
 import Tabs from './components/Tabs'
 import './App.css'
 import History from './components/History'
+import { useCurrencyContext } from './currency_context'
 
 function App() { 
   const [activeTab, setActiveTab] = useState("History");
+  const {baseCurrency, quoteCurrency} = useCurrencyContext
   return (
     <>
       <Navbar />
@@ -17,7 +19,7 @@ function App() {
         <Converter />
         <Tabs activeTab={activeTab} onTabChange={setActiveTab} />
         <div className="mt-6">
-          {activeTab === "History" && <History />}
+          {activeTab === "History" && <History baseCurrency={baseCurrency} quoteCurrency={quoteCurrency} />}
           {activeTab === "Compare" && <div>Compare content</div>}
           {activeTab === "Favorites" && <div>Favorites content</div>}
           {activeTab === "Log" && <div>Conversion log content</div>}

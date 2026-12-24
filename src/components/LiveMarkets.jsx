@@ -12,7 +12,7 @@ const initialMarkets = [
   { pair: "AUD/USD", positive: null },
   { pair: "USD/CAD", positive: null },
 ];
-console.log("API_KEY:", API_KEY); // Log the API key to verify it's being read correctly
+
 function MarketItem({ market }) {
   const price = market.price;
   const change = Number(market.change);
