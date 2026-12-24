@@ -41,7 +41,7 @@ const Converter = () => {
                     className="font-mono bg-transparent text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white outline-none w-full min-w-0"
                 />
 
-                <div className="ml-15 md:ml-0 overflow-hidden">
+                <div className="ml-29 md:ml-0 lg:ml-0">
                     <CurrencySelector
                     value={baseCurrency}
                     onChange={selectBaseCurrency}
@@ -72,7 +72,7 @@ const Converter = () => {
                     {formatAmount(Number(rate) * Number(amount))}
                 </h1>
 
-                <div className="ml-25 md:ml-0 overflow-hidden">
+                <div className="ml-15 md:ml-0 lg:ml-0">
                     <CurrencySelector
                     value={quoteCurrency}
                     onChange={selectQuoteCurrency}
