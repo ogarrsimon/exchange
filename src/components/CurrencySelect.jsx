@@ -47,9 +47,6 @@ export default function CurrencySelect({
             <p className="font-semibold">
               {selected?.code}
             </p>
-            <p className="text-xs text-gray-400">
-              {selected?.name}
-            </p>
           </div>
         </div>
 

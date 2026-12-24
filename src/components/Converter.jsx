@@ -28,25 +28,25 @@ const Converter = () => {
         <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between mb-4">
 
         {/* Amount input */}
-        <div className="bg-[var(--surface-secondary)] border border-[#353535] rounded-md p-4 w-full min-w-0 flex-1">
+        <div className="bg-[var(--surface-secondary)] border border-[#353535] rounded-md p-4 w-full flex-1">
             <h4 className="text-sm font-bold text-gray-200 mb-4">
             SEND
             </h4>
 
-            <div className="flex items-center gap-3 min-w-0">
-            <input
-                type="number"
-                onChange={getAmount}
-                placeholder="Amount"
-                className="font-mono bg-transparent text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white outline-none w-full min-w-0"
-            />
-
-            <div className="shrink-0">
-                <CurrencySelector
-                value={baseCurrency}
-                onChange={selectBaseCurrency}
+            <div className="flex items-center justify-between">
+                <input
+                    type="number"
+                    onChange={getAmount}
+                    placeholder="Amount"
+                    className="font-mono bg-transparent text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white outline-none w-full min-w-0"
                 />
-            </div>
+
+                <div className="ml-15 md:ml-0 overflow-hidden">
+                    <CurrencySelector
+                    value={baseCurrency}
+                    onChange={selectBaseCurrency}
+                    />
+                </div>
             </div>
         </div>
 
@@ -62,29 +62,29 @@ const Converter = () => {
         </div>
 
         {/* Receive currency */}
-        <div className="bg-[var(--surface-secondary)] border border-[#353535] rounded-md p-4 w-full min-w-0 flex-1">
+        <div className="bg-[var(--surface-secondary)] border border-[#353535] rounded-md p-4 w-full flex-1">
             <h4 className="text-sm font-bold text-gray-200 mb-4">
             RECEIVE
             </h4>
 
-            <div className="flex items-center justify-between gap-3 min-w-0">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-mono font-bold text-[var(--primary)] min-w-0 break-all">
-                {formatAmount(Number(rate) * Number(amount))}
-            </h1>
+            <div className="flex w-full items-center justify-between">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-mono font-bold text-[var(--primary)]">
+                    {formatAmount(Number(rate) * Number(amount))}
+                </h1>
 
-            <div className="shrink-0">
-                <CurrencySelector
-                value={quoteCurrency}
-                onChange={selectQuoteCurrency}
-                />
-            </div>
+                <div className="ml-25 md:ml-0 overflow-hidden">
+                    <CurrencySelector
+                    value={quoteCurrency}
+                    onChange={selectQuoteCurrency}
+                    />
+                </div>
             </div>
         </div>
         </div>
 
         {/* Exchange rate and actions */}
         <div className="border-t border-dotted border-gray-500 pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <p className="font-mono text-sm sm:text-base break-words">
+        <p className="font-mono text-sm sm:text-base">
             1 {baseCurrency} = {formatAmount(rate)} {quoteCurrency}
         </p>
 
